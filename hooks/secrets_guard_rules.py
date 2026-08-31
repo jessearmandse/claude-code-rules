@@ -92,10 +92,21 @@ EXEMPT_COMMAND_HEADS = _rx(
 # match, and routine work on them gets blocked as if they held credentials.
 _SECRET_NAME = r"(?<![\w.-])(?:secrets?|credentials?)(?:\.(?:json|ya?ml|toml|ini))?\b"
 
+# A leading dot only starts a filename when nothing binds it to what precedes.
+# `\w` and `.` rule out member access (`process.env`, `import.meta.env`); the
+# backslash rules out an escaped regex (`rg 'process\.env\.FOO'`), which is how
+# the same identifiers are usually written on a command line.
+_NOT_MEMBER = r"(?<![\w.\\-])"
+
+# `.env` / `.envrc` only count when the dot starts a filename. Without the
+# guard, searching or rewriting ordinary JS/TS config code reads as a command
+# against a real .env file and gets blocked.
+_ENV_TOKEN = rf"{_NOT_MEMBER}\.envrc\b|{_NOT_MEMBER}\.env\b"
+
 # Reusable fragment: a token that names something secret. Used by rules that
 # would otherwise fire on entirely innocent pipelines.
 _SECRET_TOKEN = (
-    rf"(?:\.envrc\b|\.env\b|{_SECRET_NAME}|id_rsa\b|id_ed25519\b|id_ecdsa\b"
+    rf"(?:{_ENV_TOKEN}|{_SECRET_NAME}|id_rsa\b|id_ed25519\b|id_ecdsa\b"
     r"|id_dsa\b|\.pem\b|\.key\b|\.netrc\b|authorized_keys\b|\.p12\b|\.pfx\b|\.pgpass\b)"
 )
 _READERS = r"(?:cat|bat|less|more|head|tail|view|nl|od|xxd|strings|open)"
@@ -192,7 +203,7 @@ SECRET_FILES: tuple[FileRule, ...] = (
 
 SECRET_COMMANDS: tuple[CommandRule, ...] = (
     # ---- critical: direct reads ----
-    CommandRule("read-env", CRITICAL, _rx(rf"{_HEAD}{_READERS}\s+{_SEG}\.env\b"),
+    CommandRule("read-env", CRITICAL, _rx(rf"{_HEAD}{_READERS}\s+{_SEG}(?:{_ENV_TOKEN})"),
                 "Reading a .env file exposes secrets", _ENV_SAFE_HINT),
     CommandRule("read-private-key", CRITICAL,
                 _rx(rf"{_HEAD}{_READERS}\s+{_SEG}(?:id_rsa|id_ed25519|id_ecdsa|id_dsa|\.pem|\.key)\b"),
@@ -200,7 +211,7 @@ SECRET_COMMANDS: tuple[CommandRule, ...] = (
     CommandRule("read-cloud-creds", CRITICAL,
                 _rx(rf"{_HEAD}{_READERS}\s+{_SEG}(?:\.aws/credentials|\.kube/config|\.azure/)"),
                 "Reading cloud credentials"),
-    CommandRule("edit-env", CRITICAL, _rx(rf"{_HEAD}{_EDITORS}\s+{_SEG}\.env\b"),
+    CommandRule("edit-env", CRITICAL, _rx(rf"{_HEAD}{_EDITORS}\s+{_SEG}(?:{_ENV_TOKEN})"),
                 "Opening a .env file in an editor", _ENV_WRITE_HINT),
 
     # ---- high: environment exposure ----
@@ -220,16 +231,18 @@ SECRET_COMMANDS: tuple[CommandRule, ...] = (
                 _rx(rf"{_HEAD}{_READERS}\s+{_SEG}(?:\.netrc|\.npmrc|\.pypirc|\.pgpass)\b"),
                 "Reading a credentials dotfile"),
     CommandRule("source-env", HIGH,
-                _rx(rf"{_HEAD}source\s+{_SEG}\.env\b|(?:^|[;|&]\s*)\.\s+{_SEG}\.env\b"),
+                _rx(rf"{_HEAD}source\s+{_SEG}(?:{_ENV_TOKEN})"
+                    rf"|(?:^|[;|&]\s*)\.\s+{_SEG}(?:{_ENV_TOKEN})"),
                 "Sourcing a .env file loads secrets into the shell"),
     CommandRule("proc-environ", HIGH, _rx(r"/proc/[^/\s]*/environ"),
                 "Reading a process environment block"),
 
     # ---- high: search that would print secret contents ----
-    CommandRule("grep-env", HIGH, _rx(rf"{_HEAD}(?:grep|rg|ag|ack|sift|ugrep)\b{_SEG}\.env\b"),
+    CommandRule("grep-env", HIGH,
+                _rx(rf"{_HEAD}(?:grep|rg|ag|ack|sift|ugrep)\b{_SEG}(?:{_ENV_TOKEN})"),
                 "Grepping a .env file prints matching secret lines",
                 _ENV_SAFE_HINT),
-    CommandRule("find-env", HIGH, _rx(rf"{_HEAD}find\b{_SEG}-name\s+['\"]?\.env"),
+    CommandRule("find-env", HIGH, _rx(rf"{_HEAD}find\b{_SEG}-name\s+['\"]?{_NOT_MEMBER}\.env"),
                 "Locating .env files as a prelude to reading them",
                 "If you only need to know whether one exists, use `test -f .env`."),
     CommandRule("xargs-read-secret", HIGH,
@@ -261,24 +274,25 @@ SECRET_COMMANDS: tuple[CommandRule, ...] = (
                 "Copying secrets to the clipboard"),
 
     # ---- high: mutating secret files ----
-    CommandRule("write-env-redirect", HIGH, _rx(r">>?\s*\S*\.env\b"),
+    CommandRule("write-env-redirect", HIGH, _rx(rf">>?\s*\S*(?:{_ENV_TOKEN})"),
                 "Redirecting output into a .env file", _ENV_WRITE_HINT),
-    CommandRule("tee-env", HIGH, _rx(rf"{_HEAD}tee\b{_SEG}\S*\.env\b"),
+    CommandRule("tee-env", HIGH, _rx(rf"{_HEAD}tee\b{_SEG}\S*(?:{_ENV_TOKEN})"),
                 "Writing a .env file via tee", _ENV_WRITE_HINT),
-    CommandRule("sed-inplace-env", HIGH, _rx(rf"{_HEAD}sed\b{_SEG}-i{_SEG}\.env\b"),
+    CommandRule("sed-inplace-env", HIGH, _rx(rf"{_HEAD}sed\b{_SEG}-i{_SEG}(?:{_ENV_TOKEN})"),
                 "Editing a .env file in place", _ENV_WRITE_HINT),
     CommandRule("copy-secret", HIGH, _rx(rf"{_HEAD}cp\b{_SEG}{_SECRET_TOKEN}"),
                 "Copying a secret file"),
     CommandRule("move-secret", HIGH, _rx(rf"{_HEAD}mv\b{_SEG}{_SECRET_TOKEN}"),
                 "Moving a secret file"),
-    CommandRule("touch-env", HIGH, _rx(rf"{_HEAD}touch\b{_SEG}\S*\.env\b"),
+    CommandRule("touch-env", HIGH, _rx(rf"{_HEAD}touch\b{_SEG}\S*(?:{_ENV_TOKEN})"),
                 "Creating a .env file", _ENV_WRITE_HINT),
     CommandRule("delete-secret", HIGH,
                 _rx(rf"{_HEAD}rm\b{_SEG}{_SECRET_TOKEN}|{_HEAD}rm\b{_SEG}authorized_keys"),
                 "Deleting a secret file",
                 "Losing these is unrecoverable. Confirm with the user first."),
     CommandRule("truncate-secret", HIGH,
-                _rx(rf"{_HEAD}truncate\b{_SEG}\.(?:env|pem|key)\b|(?:^|[;|&]\s*)>\s*\S*\.env\b"),
+                _rx(rf"{_HEAD}truncate\b{_SEG}{_NOT_MEMBER}\.(?:env|pem|key)\b"
+                    rf"|(?:^|[;|&]\s*)>\s*\S*(?:{_ENV_TOKEN})"),
                 "Truncating a secret file"),
 
     # ---- strict ----

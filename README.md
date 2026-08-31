@@ -35,31 +35,80 @@ The repository implements Claude Code's hook system for validating and enhancing
 
 ### Initial Configuration
 
-This repository includes a `.claude/settings.json` template that uses `${HOME}` substitution variables for portability. To set up the configuration on your machine:
+The tracked settings live in `templates/user-settings.json` and use `${HOME}`
+substitution variables for portability. Render them into your user-level
+settings:
 
 ```bash
-# Run the setup script to replace ${HOME} with your actual home directory
-uv run scripts/update_settings_paths.py
+# Preview the changes
+python3 scripts/update_settings_paths.py
+
+# Write ~/.claude/settings.json
+python3 scripts/update_settings_paths.py --apply
 ```
 
-This script will:
-- Create a backup of the original settings file (`.claude/settings.json.backup`)
-- Replace all `${HOME}` variables with your actual home directory path
-- Update the settings file with machine-specific paths
+The script:
 
-The configuration includes:
-- Hook integrations for bash command validation and file protection
-- Local marketplace and plugin setup (including the explanatory-output-style plugin)
-- Environment variables and custom status line configuration
+- Expands `${HOME}` to your actual home directory.
+- Writes `~/.claude/settings.json`, resolving it first so a symlinked settings
+  file is backed up and rewritten at its real location, not replaced by a
+  regular file.
+- Timestamps a backup of whatever it overwrites.
+- Keeps any top-level key the template does not declare (see
+  [Local-only settings](#local-only-settings)).
+- Never modifies the template, so your checkout stays clean.
 
-### Linking Hooks on Windows
+The template covers hook registration, the local marketplace and plugin list,
+the status line, and editor preferences.
+
+> The template deliberately lives outside `.claude/`. Claude Code loads every
+> `.claude/settings.json` it finds and merges it with the user-level settings,
+> so a template parked there is also live config: its hooks run *in addition to*
+> the user-level ones, and the two copies drift apart unnoticed.
+
+#### Local-only settings
+
+Some settings describe your machine or your organisation rather than this
+toolkit, and must not be committed to a repository with a public remote. The
+clearest case is `autoMode`, whose `environment` block spells out internal
+domains, services, and deployment targets.
+
+Keep those in `~/.claude/settings.json` only. The setup script preserves every
+top-level key that the template does not declare, so re-running it will not
+delete them — it reports which ones it kept:
+
+```
+Keeping local-only settings: skipAutoPermissionPrompt, autoMode
+```
+
+Keys the template *does* declare are authoritative: removing a hook from the
+template removes it from your settings on the next `--apply`.
+
+### Installing Hooks
 
 The hook commands in `settings.json` reference `${HOME}/.claude/hooks/*.py`, but the
-hook sources live in this repository under `hooks/`. Rather than copying the files,
-link `~/.claude/hooks` to the repo's `hooks/` directory (the same approach used for
-skills) so edits in the repo take effect immediately.
+hook sources live in this repository under `hooks/`.
 
-On Windows, prefer a **directory junction** over a symbolic link: a junction needs no
+**macOS and Linux:** copy them into place. `~/.claude` is itself synced to
+`~/.claude-box`, so a symlink into this repo would fight that sync.
+
+```bash
+cp hooks/*.py ~/.claude/hooks/
+```
+
+Because these are copies, the live hooks and the repo drift the moment you edit
+one. A fix you make and test here does not apply until you copy it across, so
+re-run the command above after changing a hook, and run the suites against the
+installed copy to confirm:
+
+```bash
+python3 ~/.claude/hooks/secrets_guard_test.py
+```
+
+#### Windows
+
+Linking is still the better option on Windows. Prefer a **directory junction** over a
+symbolic link: a junction needs no
 Administrator rights and no Developer Mode, and behaves identically for a local
 directory. A symbolic link requires elevation or Developer Mode.
 

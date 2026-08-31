@@ -190,6 +190,30 @@ COMMAND_CASES = [
     ("cp ~/.aws/credentials /tmp/", "copy-secret"),
     ("cp secrets.yaml /tmp/", "copy-secret"),
     ("base64 credentials.json", None),  # strict-tier, not at default level
+    # --- `.env` as member access, not a filename ---
+    # `\.env\b` alone matched `process.env` and `import.meta.env`, so searching
+    # or rewriting ordinary JS/TS config code was blocked as if it were a real
+    # .env file. Only a dot that starts a filename counts.
+    ("rg 'process.env.API_KEY' src/", None),
+    ("grep -rn 'import.meta.env' src/", None),
+    ("rg -o 'process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY' cli.js", None),
+    # the same identifiers as an escaped regex, which is how they get typed
+    (r"rg -n 'process\.env\.API_KEY' src/", None),
+    (r"grep -E 'import\.meta\.env' src/main.ts", None),
+    (r"sed -i 's/process\.env\.FOO/BAR/' src/app.js", None),
+    ("cat src/config/process.env.ts", None),
+    ("sed -i 's/process.env.FOO/BAR/' src/app.js", None),
+    ("tee build/manifest.env.json", None),
+    ("echo done > logs/build.env.log", None),
+    # ...while real dotfiles still trip
+    ("rg SECRET .env", "grep-env"),
+    ("rg SECRET app/.env", "grep-env"),
+    ("rg SECRET ./.env.production", "grep-env"),
+    ("cat services/api/.env", "read-env"),
+    ("sed -i 's/A/B/' .env", "sed-inplace-env"),
+    ("echo 'K=v' >> config/.env", "write-env-redirect"),
+    ("touch .env.local", "touch-env"),
+    ("source ./.envrc", "source-env"),
     # --- ordinary work must never be blocked ---
     ("git status", None),
     ("npm install", None),

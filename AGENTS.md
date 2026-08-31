@@ -11,11 +11,13 @@
 - Root files: `README.md`, `CLAUDE.md`, `claude_desktop_mcp_config_converter.py`.
 
 ## Build, Test, and Development Commands
-- Update local Claude settings paths from template (`.claude/settings.json.backup` → `.claude/settings.json`):
-  - `uv run scripts/update_settings_paths.py`
-- Run hooks locally (uses uv):
-  - `echo '{"tool_name":"Bash","tool_input":{"command":"grep foo file"}}' | uv run hooks/bash_command_validator.py`
-  - `echo '{"tool_input":{"file_path":".env"}}' | uv run hooks/file_protection.py`
+- Render the settings template (`templates/user-settings.json` → `~/.claude/settings.json`):
+  - `python3 scripts/update_settings_paths.py` to preview, `--apply` to write
+- Run hooks locally (stdlib only, no uv needed):
+  - `echo '{"tool_name":"Bash","tool_input":{"command":"grep foo file"}}' | python3 hooks/bash_command_validator.py`
+  - `echo '{"tool_input":{"file_path":".env"}}' | python3 hooks/file_protection.py`
+- Run the hook test suites:
+  - `python3 hooks/secrets_guard_test.py && python3 hooks/rm_rf_guard_test.py && python3 hooks/file_protection_test.py`
 - Convert Claude Desktop MCP config:
   - `uv run claude_desktop_mcp_config_converter.py > /dev/null`
 - Source search:
@@ -62,5 +64,6 @@
 
 ## Subagents and Plugins
 - Subagents live in `agents/` (e.g., `researcher.md`, `debugger.md`, `reviewer.md`, and specialist variants). Use them as role references or to generate task-specific assistants.
-- Local plugin marketplace is configured in `.claude/settings.json` under `marketplaces` and `plugins`. See `README.md` for structure and development details.
-- Example plugin: `plugins/explanatory-output-style` provides an Explanatory output style via a SessionStart hook. Enable/disable via `.claude/settings.json`.
+- Local plugin marketplace is configured in `templates/user-settings.json` under `marketplaces` and `enabledPlugins`, rendered into `~/.claude/settings.json`. See `README.md` for structure and development details.
+- Example plugin: `plugins/explanatory-output-style` provides an Explanatory output style via a SessionStart hook. Enable/disable via `enabledPlugins`.
+- This repo intentionally ships no `.claude/settings.json`. Claude Code would load it as project config on top of the user-level settings, duplicating every hook.

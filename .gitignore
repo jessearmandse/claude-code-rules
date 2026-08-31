@@ -328,3 +328,15 @@ dist
 
 # End of https://www.toptal.com/developers/gitignore/api/node
 
+
+### Python
+__pycache__/
+*.py[cod]
+
+### Claude Code
+# Machine-local settings. The tracked, shareable copy is templates/user-settings.json;
+# anything under .claude/ here would be loaded as live project config on top of the
+# user-level settings, so it is deliberately not committed.
+.claude/settings.json
+.claude/settings.local.json
+.claude/settings.json.backup*
