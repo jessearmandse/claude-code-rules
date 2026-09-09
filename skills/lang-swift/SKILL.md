@@ -16,15 +16,21 @@ Write idiomatic SwiftUI code following Apple's architectural recommendations.
 
 ## State Management
 
-Use built-in property wrappers:
+Use SwiftUI's built-in state tools. Note what each one *is* — the spelling
+follows from that:
 
-| Wrapper | Purpose |
-|---------|---------|
-| `@State` | Local, ephemeral view state |
-| `@Binding` | Two-way data flow between views |
-| `@Observable` | Shared state (iOS 17+) |
-| `@ObservableObject` | Legacy shared state (pre-iOS 17) |
-| `@Environment` | Dependency injection |
+| Tool | Kind | Purpose |
+|------|------|---------|
+| `@State` | Property wrapper | Local, ephemeral view state; also owns an `@Observable` model |
+| `@Binding` | Property wrapper | Two-way data flow between views |
+| `@Bindable` | Property wrapper | Bindings into an `@Observable` model you don't own |
+| `@Environment` | Property wrapper | Dependency injection |
+| `@Observable` | Macro | Marks a reference type as observable (iOS 17+) |
+| `ObservableObject` | Protocol | Legacy observable model (pre-iOS 17), held by `@StateObject` (owner) or `@ObservedObject` (passed in) |
+
+`@Observable` replaces the whole `ObservableObject` + `@StateObject` +
+`@ObservedObject` + `@Published` cluster on iOS 17+. Hold an `@Observable`
+model with plain `@State` and pass it down with `.environment(_:)`.
 
 ## Quick Example
 
