@@ -328,7 +328,6 @@ dist
 
 # End of https://www.toptal.com/developers/gitignore/api/node
 
-
 ### Python
 __pycache__/
 *.py[cod]
@@ -339,4 +338,6 @@ __pycache__/
 # user-level settings, so it is deliberately not committed.
 .claude/settings.json
 .claude/settings.local.json
+
+# Written by scripts/update_settings_paths.py when it materializes ${HOME}
 .claude/settings.json.backup*
