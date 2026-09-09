@@ -46,7 +46,8 @@ oxlint --fix-suggestions
 # Aggressive fixes; review the diff
 oxlint --fix-dangerously
 
-# Type-aware rules (needs oxlint-tsgolint)
+# Type-aware rules (needs oxlint-tsgolint in the project, or it exits with
+# "Failed to find tsgolint executable")
 oxlint --type-aware
 
 # Type-aware + TypeScript diagnostics (can replace tsc --noEmit)
@@ -112,13 +113,24 @@ Common fields: `rules`, `categories`, `plugins`, `jsPlugins`, `overrides`, `exte
 
 Categories: `correctness` (default), `suspicious`, `pedantic`, `perf`, `style`, `restriction`, `nursery`.
 
-Setting `plugins` replaces the default plugin set; include every plugin that should stay enabled.
+Default plugins are `unicorn`, `typescript`, and `oxc`. Everything else — React
+included — is off until you ask for it, so React and hook rules never fire on a
+default run. Enable per-run with a flag (`--react-plugin`, `--vitest-plugin`, …)
+or persistently in the config.
+
+Setting `plugins` **replaces** the default set rather than adding to it, so
+list every plugin that should stay enabled:
 
 ```json
 {
     "plugins": ["unicorn", "typescript", "oxc", "react", "vitest"]
 }
 ```
+
+React hook rules live in the `react-hooks` plugin and report as
+`react-hooks(exhaustive-deps)`; `--react-plugin` and `plugins: ["react"]` both
+turn them on. Config accepts the `react/` spelling as an ESLint-compat alias,
+but write the name oxlint reports.
 
 `options.typeAware` and `options.typeCheck` belong only in the root config. CLI flags override config.
 

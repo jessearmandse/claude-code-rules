@@ -80,7 +80,11 @@ const handleSubmit = () => {
 
 - Include all dependencies
 - Return cleanup functions
-- Don't suppress exhaustive-deps / hook lint rules (Biome `useExhaustiveDependencies`, Oxlint `react/exhaustive-deps`)
+- Don't suppress exhaustive-deps / hook lint rules (Biome
+  `useExhaustiveDependencies`, Oxlint `react-hooks/exhaustive-deps`). Oxlint
+  runs `unicorn`, `typescript`, and `oxc` by default and leaves React off —
+  enable it with `--react-plugin` or a `plugins` entry, or these rules never
+  fire
 
 ## Rules of Hooks
 
@@ -116,17 +120,35 @@ With React Compiler enabled:
 - Compose rather than inherit
 - Extract custom hooks for reusable logic
 
-## Concurrent Mode
+## Concurrent rendering
 
-Write code that works if rendered multiple times:
+React may render a component more than once before committing, and may
+interrupt a render. Write renders that tolerate that:
 
 ```typescript
-// DO: Functional state updates
+// DO: Functional state updates — correct under batching
 setCount(c => c + 1);
 
-// DON'T: Race condition risk
+// DON'T: Reads a value that may be stale
 setCount(count + 1);
 ```
+
+Keep render pure: no mutation of props, state, or module-level values during
+render, and no side effects outside `useEffect` or an event handler.
+
+## React 19 APIs
+
+- `use(promise)` / `use(context)` — unwrap a promise or context during render,
+  inside a Suspense boundary. Replaces most "fetch in `useEffect` then store in
+  state" code.
+- `useActionState` — form/action state plus pending flag, instead of hand-rolled
+  `isSubmitting` state.
+- `useOptimistic` — show the expected result while an action is in flight.
+- `ref` is a regular prop on function components. `forwardRef` is no longer
+  needed for new code.
+- `<Context>` renders as a provider directly; `<Context.Provider>` is legacy.
+- Document metadata (`<title>`, `<meta>`, `<link>`) can be rendered from any
+  component and is hoisted to `<head>`.
 
 ## Data Fetching
 
