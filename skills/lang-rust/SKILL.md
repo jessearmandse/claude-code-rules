@@ -37,7 +37,15 @@ cargo clippy --fix
 
 ## Lint Configuration
 
-Configure lint levels on command line:
+Prefer the checked-in `[lints]` table in `Cargo.toml`:
+
+```toml
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+```
+
+Configure lint levels on command line for one-off runs:
 
 ```bash
 # -A = Allow, -W = Warn, -D = Deny
