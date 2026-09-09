@@ -1,6 +1,6 @@
 ---
 name: lang-python
-description: Python development with modern linting and type checking. Use when writing or reviewing Python code. Examples use uv+ruff+ty; adapt to pip/poetry and mypy/pyright as needed.
+description: Python development conventions and the validation order for Python changes. Use when writing or reviewing Python code. Routes to the uv, ruff, and ty skills for tooling; adapt to pip/poetry and mypy/pyright when a project uses those.
 ---
 
 # Python Development
@@ -13,44 +13,40 @@ Write type-safe Python code with modern tooling.
 - Prefer `httpx` over `requests` for HTTP
 - Use types everywhere possible
 
-## Tooling Reference
+## Tooling
 
-For detailed documentation on Python tooling, see the Astral skills:
+Three companion skills own the tool detail. Load the one you need instead of
+guessing flags:
 
-- **`astral:uv`** - Package and project management (replaces pip, pipx, poetry, pyenv)
-- **`astral:ruff`** - Linting and formatting (replaces flake8, black, isort)
-- **`astral:ty`** - Type checking (replaces mypy, pyright)
+| Skill | Covers |
+| --- | --- |
+| `uv` | Package and project management (replaces pip, pipx, poetry, pyenv) |
+| `ruff` | Linting and formatting (replaces flake8, black, isort) |
+| `ty` | Type checking (replaces mypy, pyright) |
+
+Those skills also decide how to invoke each tool — `uv run <tool>` when it is a
+project dependency, `uvx <tool>` for a one-off. Don't hardcode one form here.
 
 ## Validation Workflow
 
-After implementing Python code:
+After implementing Python code, in this order:
 
-```bash
-# 1. Lint and format
-uvx ruff check
-uvx ruff format
+1. Lint and format with `ruff` (check first, then format).
+2. Type check with `ty`.
 
-# 2. Type check
-uvx ty check
-```
+Scope fixes to the code you changed. Reformatting a file the project never
+formatted buries your actual diff.
 
-## If uv/ruff/ty Aren't Available
+## When the project uses a different toolchain
 
-Translate the workflow to whatever the repository uses:
+Follow what the repository already has; don't add a second linter, formatter, or
+type checker beside a configured one. Map the same three steps onto it:
 
-- Package management: `python -m pip`, Poetry, PDM
-- Lint/format: Ruff, Black, Flake8
-- Type checking: `ty`, mypy, pyright
+| Step | Alternatives |
+| --- | --- |
+| Packaging | `python -m pip`, Poetry, PDM |
+| Lint and format | Black + Flake8 + isort |
+| Type check | mypy, Pyright |
 
-Example equivalents:
-
-```bash
-# Install tools (one option)
-python -m pip install ruff mypy
-
-# Lint/format
-ruff check && ruff format
-
-# Type check
-mypy .
-```
+Config files tell you which: `[tool.ruff]` / `ruff.toml`, `[tool.ty]` /
+`ty.toml`, `[tool.mypy]` / `mypy.ini`, `pyrightconfig.json`.

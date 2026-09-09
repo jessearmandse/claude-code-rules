@@ -4,7 +4,9 @@ See `concurrency.md` for the index.
 
 ## Introduction
 
-Swift 6 represents a revolutionary leap in concurrent programming, introducing compile-time data race safety that eliminates an entire class of bugs. This comprehensive guide covers all Swift Evolution proposals, practical examples, and migration strategies for adopting Swift 6's strict concurrency model.
+Swift 6 checks data-race safety at compile time. Code that compiles under the
+Swift 6 language mode cannot race on shared mutable state, at the cost of
+having to state isolation and `Sendable` conformance explicitly.
 
 ### Quick Start: Enable Strict Concurrency
 
@@ -20,12 +22,17 @@ swiftc -strict-concurrency=complete -swift-version 6 MyFile.swift
 
 **Package.swift:**
 ```swift
+// Swift 6 language mode: complete checking, errors.
 .target(
     name: "MyTarget",
-    swiftSettings: [
-        .enableUpcomingFeature("StrictConcurrency"),
-        .swiftLanguageMode(.v6)  // or stay on .v5 with warnings
-    ]
+    swiftSettings: [.swiftLanguageMode(.v6)]
+)
+
+// Or stay in Swift 5 mode and get the same diagnostics as warnings.
+// Don't pass both — v6 mode already implies complete checking.
+.target(
+    name: "MyTarget",
+    swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
 )
 ```
 
@@ -94,9 +101,10 @@ func process(model: Model) async {
     }.value
 }
 
-// Good: Swift 6 - Compile-time error prevents data race
+// Good: Swift 6 - Compile-time error prevents data race.
+// A @MainActor class is already Sendable; don't restate the conformance.
 @MainActor
-final class Model: Sendable {
+final class Model {
     private(set) var items: [Item] = []
 
     func addItem(_ item: Item) {
@@ -110,18 +118,29 @@ final class Model: Sendable {
 Swift 6 introduces "isolation regions" that track data flow:
 
 ```swift
-// Region-based isolation allows safe transfer without Sendable
-func processImage(_ image: UIImage) async -> ProcessedImage {
-    // Swift 6 proves image won't be accessed after transfer
-    let processed = await withTaskGroup(of: ProcessedTile.self) { group in
-        for tile in image.tiles {
+// Region-based isolation allows safe transfer without Sendable.
+// `tile` is non-Sendable, but the compiler proves the caller never touches it
+// again after `addTask` takes it, so the transfer is safe.
+func process(tiles: [Tile]) async -> [ProcessedTile] {
+    await withTaskGroup(of: ProcessedTile.self) { group in
+        for tile in tiles {
             group.addTask {
-                // Safe transfer - compiler tracks regions
-                await processTile(tile)
+                await processTile(tile)      // non-Sendable value, sent once
             }
         }
-        // Collect results...
+
+        var results: [ProcessedTile] = []
+        for await processed in group {
+            results.append(processed)
+        }
+        return results
     }
-    return processed
 }
+```
+
+The same value used *after* the transfer is what the compiler rejects:
+
+```swift
+group.addTask { await processTile(tile) }
+print(tile.width)        // error: 'tile' was sent to another isolation domain
 ```

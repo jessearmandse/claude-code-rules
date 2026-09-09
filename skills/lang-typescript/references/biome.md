@@ -35,7 +35,7 @@ Create `biome.json` in the project root:
 
 ```json
 {
-    "$schema": "https://biomejs.dev/schemas/2.0.5/schema.json",
+    "$schema": "https://biomejs.dev/schemas/2.5.12/schema.json",
     "linter": {
         "enabled": true,
         "rules": {
@@ -67,23 +67,43 @@ Create `biome.json` in the project root:
 }
 ```
 
-Pin `$schema` to the installed Biome major/minor, not a remembered version.
+Pin `$schema` to the installed version, not a remembered one — `biome init`
+writes the exact version it ships with, so generate the file rather than typing
+the URL.
+
+Biome 2.x `init` writes `"rules": { "preset": "recommended" }`; the older
+`"recommended": true` spelling above still validates.
 
 ## Rule Groups
 
-- **correctness**: guaranteed bugs (enabled by default)
+All eight groups, as the schema defines them:
+
+- **correctness**: guaranteed bugs (recommended, on by default)
 - **suspicious**: likely bugs or useless code
-- **style**: consistent style (warnings by default)
+- **style**: consistent style
 - **complexity**: overly complex code
+- **performance**: code with avoidable runtime cost
 - **security**: potential security flaws
 - **a11y**: accessibility rules for React/HTML
+- **nursery**: new rules, not covered by the recommended preset
+
+Most recommended rules default to `warn`, including correctness ones — check a
+specific rule with `biome explain <ruleName>` rather than assuming a severity.
 
 ## Assist Actions
 
-Assist actions always offer a code fix. `source` group:
+Assist actions always offer a code fix. `biome init` turns on
+`organizeImports` only; the rest are opt-in. The `source` group:
 
 - **organizeImports**: sort and group imports
-- **useSortedKeys**: sort object keys (JSON/config files)
+- **useSortedKeys**: sort object keys
+- **useSortedPackageJson**: canonical `package.json` key order
+- **useSortedAttributes** / **useSortedProperties**: JSX attributes, CSS properties
+- **useSortedInterfaceMembers** / **useSortedTypeFields** / **useSortedEnumMembers**: TypeScript declarations
+- **useSortedSelectionSet**: GraphQL selection sets
+- **noDuplicateClasses**: duplicate CSS classes
+
+Confirm the current set against the schema: `biome explain <actionName>`.
 
 ```bash
 # Assist only
@@ -128,5 +148,18 @@ const matrix = [
 
 ```bash
 pnpm exec biome migrate eslint
-pnpm exec biome lint --write --unsafe --suppress="suppressed due to migration"
 ```
+
+Then deal with the backlog one of two ways — `--suppress` and `--write` are
+mutually exclusive, and `--suppress` takes no value of its own:
+
+```bash
+# Fix what can be fixed
+pnpm exec biome lint --write --unsafe
+
+# Or park the rest behind suppression comments with a reason
+pnpm exec biome lint --suppress --reason="suppressed due to migration"
+```
+
+The second writes `// biome-ignore lint/<group>/<rule>: <reason>` above each
+violation, so the reason shows up in the diff.

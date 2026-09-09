@@ -45,6 +45,45 @@ Most opinionated warn-by-default group. Can disable and cherry-pick:
 #![warn(clippy::redundant_else)]
 ```
 
+## Lint Configuration in Cargo.toml
+
+Prefer the `[lints]` table over crate attributes or command-line flags: it is
+checked in, applies to every invocation, and does not need `--` juggling.
+
+```toml
+# Cargo.toml
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }   # group: lower priority
+unwrap_used = "warn"                            # specific lints override it
+```
+
+Give a group a lower `priority` than the individual lints beside it. Cargo
+errors out when a group and a single lint sit at the same priority with
+*different* levels:
+
+```
+error: lint group `pedantic` has the same priority (0) as a lint
+```
+
+Equal levels are accepted, so a config can build fine and then break the moment
+you set one lint to `allow`. Set `priority = -1` on every group and the question
+never comes up.
+
+In a workspace, declare once at the root and inherit:
+
+```toml
+# workspace Cargo.toml
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+# each member Cargo.toml
+[lints]
+workspace = true
+```
+
 ## Command Line Configuration
 
 ```bash
@@ -80,7 +119,16 @@ cargo clippy -- -Dwarnings
 
 // Item-level
 #[allow(clippy::too_many_arguments)]
-fn complex_function(...) {}
+fn parse(a: u8, b: u8, c: u8, d: u8, e: u8, f: u8, g: u8, h: u8) {}
+```
+
+Prefer `#[expect(...)]` (Rust 1.81+) over `#[allow(...)]` when you believe the
+lint currently fires. It suppresses the lint *and* warns if the lint stops
+firing, so the suppression disappears with the code that needed it:
+
+```rust
+#[expect(clippy::unwrap_used, reason = "checked by the caller")]
+fn get(&self) -> &str { self.value.as_ref().unwrap() }
 ```
 
 ## Auto-Fix
@@ -89,11 +137,19 @@ Apply Clippy's suggestions automatically:
 
 ```bash
 cargo clippy --fix
+
+# Uncommitted changes present — pick the one that matches your tree
+cargo clippy --fix --allow-dirty
+cargo clippy --fix --allow-staged
 ```
 
-> Note: `--fix` implies `--all-targets`.
+> `--fix` refuses to run when the working tree has uncommitted changes unless
+> you pass `--allow-dirty` (unstaged) or `--allow-staged`. Commit or stash
+> first when you want a clean diff to review.
 
-## Workspace Options
+> Note: `--fix` implies `--no-deps` and `--all-targets`.
+
+## Selecting Crates
 
 Run on specific crate:
 
@@ -104,15 +160,18 @@ cargo clippy -p example
 Run only on that crate (exclude dependencies):
 
 ```bash
-cargo clippy -p example -- --no-deps
+cargo clippy --no-deps -p example
 ```
+
+`--no-deps` is a `cargo clippy` flag. Passing it after `--` also works, since it
+reaches `clippy-driver`, but keep it before.
 
 ## Without Cargo
 
 For non-Cargo projects:
 
 ```bash
-clippy-driver --edition 2018 -Cpanic=abort foo.rs
+clippy-driver --edition 2024 -Cpanic=abort foo.rs
 ```
 
 > `clippy-driver` is not a replacement for `rustc`. Artifacts may not be optimized.
@@ -123,7 +182,8 @@ Full list of lints: [Clippy Lint List](https://rust-lang.github.io/rust-clippy/m
 
 ## Tips
 
-- Use `#[allow(..)]` liberally if you disagree with a lint
+- Suppress a lint you disagree with rather than contorting the code — but reach
+  for `#[expect(..)]` first, and give it a `reason`
 - Report false positives to the Clippy team
 - Pedantic and restriction groups are opt-in for a reason
 - Run `cargo check` before `cargo clippy` to catch type errors first

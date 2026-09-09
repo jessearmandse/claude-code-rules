@@ -40,8 +40,9 @@ oxfmt --list-different
 # Init .oxfmtrc.json
 oxfmt --init
 
-# Migrate Prettier config
+# Migrate an existing config (sources: prettier, biome)
 oxfmt --migrate prettier
+oxfmt --migrate biome
 
 # Format stdin
 echo 'const   x   =   1' | oxfmt --stdin-filepath test.ts

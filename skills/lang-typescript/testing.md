@@ -29,42 +29,49 @@ afterEach(() => {
 
 ### ES Modules
 
+Type `importOriginal` with the module you are mocking. Untyped, it returns
+`unknown` and spreading it fails to compile:
+
 ```typescript
-vi.mock('module-name', async (importOriginal) => {
-    const actual = await importOriginal();
+import { vi } from 'vitest';
+
+vi.mock('node:os', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('node:os')>();
     return {
         ...actual,
-        specificFunction: vi.fn()
+        homedir: vi.fn(() => '/home/test'),
     };
 });
 ```
 
-### Mocking Order
-
-For critical dependencies that affect module-level constants, place `vi.mock` at the **very top** before other imports:
+Partial-mock the same thing with `importActual` when you prefer a plain factory:
 
 ```typescript
-// vi.mock calls must be first
-vi.mock('os', async (importOriginal) => {
-    const actual = await importOriginal();
-    return { ...actual, homedir: vi.fn() };
+vi.mock('./config', async () => {
+    const actual = await vi.importActual<typeof import('./config')>('./config');
+    return { ...actual, loadConfig: vi.fn() };
 });
-
-// Then other imports
-import { myFunction } from './myModule';
 ```
 
 ### Hoisting
 
-Define mocks before use in factory:
+Vitest hoists `vi.mock` calls above the imports in the same file, so where you
+type them does not change when they run. What matters is that the factory
+cannot reference a variable declared in normal module scope — that variable is
+still uninitialized when the factory runs:
 
 ```typescript
-const myMock = vi.hoisted(() => vi.fn());
+// Broken: `myMock` is not initialized yet when the factory runs
+const myMock = vi.fn();
+vi.mock('./module', () => ({ myFunction: myMock }));
 
-vi.mock('./module', () => ({
-    myFunction: myMock
-}));
+// Correct: vi.hoisted lifts the declaration alongside the mock
+const myMock = vi.hoisted(() => vi.fn());
+vi.mock('./module', () => ({ myFunction: myMock }));
 ```
+
+Reach for `vi.doMock` when you need a mock applied at a specific point instead
+of hoisted — it is not hoisted, and it only affects imports evaluated after it.
 
 ### Mock Functions
 
