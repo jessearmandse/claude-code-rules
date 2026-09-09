@@ -11,8 +11,8 @@ configuration**. Projects with custom configurations (`Debug-dev`, `Debug-stagin
 their products in a per-configuration directory:
 
 ```
-Build/Products/Debug-dev-iphonesimulator/SCEApp.app   ← what the scheme (and Xcode) builds
-Build/Products/Debug-iphonesimulator/SCEApp.app       ← what `-configuration Debug` builds
+Build/Products/Debug-dev-iphonesimulator/MyApp.app   ← what the scheme (and Xcode) builds
+Build/Products/Debug-iphonesimulator/MyApp.app       ← what `-configuration Debug` builds
 ```
 
 Both builds "succeed". If you then install from the wrong directory, the simulator runs a
@@ -59,14 +59,8 @@ builds exactly what Xcode is set to build.
 - Operations the MCP does not cover: `-list`, `-showBuildSettings`, `clean`,
   `archive` / `-exportArchive`, `-testPlan`, custom build-setting overrides.
 
-Always pipe it through `xcbeautify` (`set -o pipefail && xcodebuild … | xcbeautify`), and write
-the **full** log to a file rather than tailing it. Tee the *raw* output: xcbeautify reformats
-lines, so patterns like `Compiling MyFile` won't match its formatted output.
-
-```bash
-set -o pipefail && xcodebuild … 2>&1 | tee build.log | xcbeautify; echo "exit=$?"
-rg 'Compiling MyFile|error:' build.log      # then query the file
-```
+Always pipe it through `xcbeautify` and tee the raw log to a file — see *Build for iOS
+Simulator* in [SKILL.md](SKILL.md) for why tailing loses the compile lines you need.
 
 ## Verifying you are about to run what you just built
 

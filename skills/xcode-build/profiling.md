@@ -76,16 +76,14 @@ xcrun xctrace export \
 `get_app_container … app` already returns the `.app` bundle path — do not append the bundle name
 again:
 
-```bash
-SIMULATOR_ID=$(xcrun simctl list devices booted -j \
-  | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"];
-print(next(x["udid"] for v in d.values() for x in v if x["state"]=="Booted"))')
+Resolve `$DEVICE_ID` with the canonical snippet in [SKILL.md](SKILL.md).
 
-APP_PATH=$(xcrun simctl get_app_container $SIMULATOR_ID com.example.app app)   # → …/MyApp.app
+```bash
+APP_PATH=$(xcrun simctl get_app_container $DEVICE_ID com.example.app app)   # → …/MyApp.app
 
 xcrun xctrace record \
     --template "Time Profiler" \
-    --device $SIMULATOR_ID \
+    --device $DEVICE_ID \
     --output profile.trace \
     --launch "$APP_PATH"
 ```
@@ -94,7 +92,7 @@ To profile an app that is already running, attach by pid instead — launching a
 through `xctrace` restarts it and loses the state you wanted to measure:
 
 ```bash
-PID=$(xcrun simctl spawn $SIMULATOR_ID launchctl list | rg com.example.app | awk '{print $1}')
+PID=$(xcrun simctl spawn $DEVICE_ID launchctl list | rg com.example.app | awk '{print $1}')
 xcrun xctrace record --template "Time Profiler" --output profile.trace --attach $PID
 ```
 
@@ -110,7 +108,7 @@ Build with Release configuration and debug symbols:
 set -o pipefail && xcodebuild \
     -scheme $SCHEME \
     -configuration Release \
-    -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+    -destination "platform=iOS Simulator,id=$DEVICE_ID" \
     DEBUG_INFORMATION_FORMAT=dwarf-with-dsym \
     build | xcbeautify
 ```

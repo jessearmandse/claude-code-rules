@@ -7,12 +7,22 @@ description: Build, test, and run iOS/macOS/visionOS projects using the Xcode MC
 
 ## Pick the tool first
 
-**Project open in Xcode → use the `xcode` MCP server** (`XcodeListWindows` → `BuildProject` /
-`RunSomeTests`). It builds the scheme, configuration, and destination Xcode has selected, so the
+Check what you have before choosing. If no tool named `XcodeListWindows` is available in this
+session, the `xcode` MCP server is not configured — skip to `xcodebuild` and don't spend turns
+looking for it.
+
+| Situation | Tool |
+|---|---|
+| `XcodeListWindows` available **and** the project is open in Xcode | `xcode` MCP server |
+| No `xcode` MCP server configured | `xcodebuild` |
+| CI or headless | `xcodebuild` |
+| Deliberate override of Xcode's scheme, configuration, or destination | `xcodebuild` |
+
+The MCP path builds the scheme, configuration, and destination Xcode has selected, so the
 product lands where the app you are testing comes from, and results come back structured.
 
-**Otherwise (CI, headless, deliberate overrides) → `xcodebuild`,** piped through `xcbeautify`
-for readable output (`brew install xcbeautify`; the examples assume it is installed):
+`xcodebuild` runs get piped through `xcbeautify` for readable output
+(`brew install xcbeautify`; the examples assume it is installed):
 
 ```bash
 set -o pipefail && xcodebuild [flags] | xcbeautify
@@ -35,7 +45,7 @@ silently installs stale binaries, and how to verify which product you are about 
 | Task | Command |
 |------|---------|
 | List schemes | `xcodebuild -list -project MyApp.xcodeproj` |
-| Show product paths | `xcodebuild -showBuildSettings -scheme $SCHEME \| rg BUILT_PRODUCTS_DIR` |
+| Show product paths | `xcodebuild -project MyApp.xcodeproj -showBuildSettings -scheme $SCHEME \| rg BUILT_PRODUCTS_DIR` |
 | List simulators | `xcrun simctl list devices available` |
 | Build | `xcodebuild -project MyApp.xcodeproj -scheme $SCHEME build` |
 | Test | `xcodebuild -project MyApp.xcodeproj -scheme $SCHEME test` |
@@ -46,16 +56,27 @@ Use `-project MyApp.xcodeproj` for a project and `-workspace MyApp.xcworkspace` 
 Do not point `-workspace` at `MyApp.xcodeproj/project.xcworkspace` — that is a project's
 implicit workspace, not a real one, and it resolves dependencies differently.
 
-## Build for iOS Simulator
+## Resolving a simulator (canonical)
 
-Simulator names change with every Xcode release, so resolve a UDID at runtime and pass `id=`
-instead of hardcoding a device name:
+Simulator names change with every Xcode release and vary per machine, so resolve a UDID at
+runtime and pass `id=`. Prefer a **booted** device so builds, installs, and any UI automation
+all target the same simulator; fall back to any available one:
 
 ```bash
-DEVICE_ID=$(xcrun simctl list devices available -j \
-  | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"];
-print(next(x["udid"] for v in d.values() for x in v if "iPhone" in x["name"]))')
+DEVICE_ID=$(xcrun simctl list devices -j | python3 -c '
+import json, sys
+runtimes = json.load(sys.stdin)["devices"].values()
+devices = [d for r in runtimes for d in r if d.get("isAvailable")]
+booted = [d for d in devices if d["state"] == "Booted"]
+print((booted or [d for d in devices if "iPhone" in d["name"]])[0]["udid"])')
+```
 
+Every other file in this skill assumes `$DEVICE_ID` came from here. Change the name filter to
+pick a different family; see [platforms.md](platforms.md) for the destination strings.
+
+## Build for iOS Simulator
+
+```bash
 set -o pipefail && xcodebuild \
     -project $PROJECT_NAME.xcodeproj \
     -scheme $SCHEME \
