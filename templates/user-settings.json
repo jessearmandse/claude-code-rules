@@ -1,6 +1,7 @@
 {
   "env": {
-    "RIPGREP_CONFIG_PATH": "${HOME}/.ripgreprc"
+    "RIPGREP_CONFIG_PATH": "${HOME}/.ripgreprc",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "opus"
   },
   "permissions": {
     "defaultMode": "default"
@@ -87,11 +88,5 @@
   },
   "alwaysThinkingEnabled": true,
   "tui": "fullscreen",
-  "editorMode": "vim",
-  "marketplaces": [
-    {
-      "name": "claude-code-local-plugins",
-      "source": "${HOME}/Develop/claude-code/"
-    }
-  ]
+  "editorMode": "vim"
 }
