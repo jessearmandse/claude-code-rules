@@ -56,7 +56,9 @@ SHOULD_ALLOW = [
 ]
 
 
-def _run_hook(command: str, cwd: str = "/Users/jeesearmand/Develop/claude-code") -> dict | None:
+def _run_hook(
+    command: str, cwd: str = "/Users/jeesearmand/Develop/claude-code-rules"
+) -> dict | None:
     """Invoke the hook end-to-end; return its parsed JSON payload, or None if it deferred."""
     payload = json.dumps(
         {
@@ -67,9 +69,15 @@ def _run_hook(command: str, cwd: str = "/Users/jeesearmand/Develop/claude-code")
         }
     )
     result = subprocess.run(
-        [sys.executable, _GUARD], input=payload, capture_output=True, text=True, check=False
+        [sys.executable, _GUARD],
+        input=payload,
+        capture_output=True,
+        text=True,
+        check=False,
     )
-    assert result.returncode == 0, f"unexpected exit {result.returncode}: {result.stderr}"
+    assert result.returncode == 0, (
+        f"unexpected exit {result.returncode}: {result.stderr}"
+    )
     if not result.stdout.strip():
         return None
     return json.loads(result.stdout)
@@ -117,20 +125,30 @@ def main() -> int:
         for target, expected_kind, expected_safer in cases:
             analysis = analyze_target(target, tmp)
             _check(
-                analysis.kind == expected_kind and analysis.safer_command == expected_safer,
+                analysis.kind == expected_kind
+                and analysis.safer_command == expected_safer,
                 f"{target} -> kind={analysis.kind} safer={analysis.safer_command}",
                 failures,
             )
 
-        _check(analyze_target("/", tmp).severity == "critical", "/ is critical", failures)
+        _check(
+            analyze_target("/", tmp).severity == "critical", "/ is critical", failures
+        )
         _check(
             analyze_target(os.path.expanduser("~"), tmp).severity == "critical",
             "~ is critical",
             failures,
         )
-        _check(analyze_target("/usr", tmp).severity == "critical", "/usr is critical", failures)
         _check(
-            analyze_target("..", "/Users/jeesearmand/Develop/claude-code").severity == "critical",
+            analyze_target("/usr", tmp).severity == "critical",
+            "/usr is critical",
+            failures,
+        )
+        _check(
+            analyze_target(
+                "..", "/Users/jeesearmand/Develop/claude-code-rules"
+            ).severity
+            == "critical",
             ".. from cwd is critical (ancestor of cwd)",
             failures,
         )
@@ -145,16 +163,21 @@ def main() -> int:
         failures,
     )
     _check(
-        denied is not None and "AskUserQuestion" in denied["hookSpecificOutput"]["permissionDecisionReason"],
+        denied is not None
+        and "AskUserQuestion"
+        in denied["hookSpecificOutput"]["permissionDecisionReason"],
         "denial reason instructs AskUserQuestion",
         failures,
     )
     _check(
-        denied is not None and "rm -r " in denied["hookSpecificOutput"]["permissionDecisionReason"],
+        denied is not None
+        and "rm -r " in denied["hookSpecificOutput"]["permissionDecisionReason"],
         "denial reason suggests rm / rm -r",
         failures,
     )
-    _check(_run_hook("rm -r build") is None, "rm -r build -> defer (no output)", failures)
+    _check(
+        _run_hook("rm -r build") is None, "rm -r build -> defer (no output)", failures
+    )
     _check(_run_hook("ls -la") is None, "ls -la -> defer (no output)", failures)
 
     result = subprocess.run(

@@ -6,17 +6,6 @@
   "permissions": {
     "defaultMode": "default"
   },
-  "model": "opus[1m]",
-  "skillOverrides": {
-    "check": "off",
-    "fetching-docs": "off",
-    "find-skills": "off",
-    "json-canvas": "off",
-    "obsidian-bases": "off",
-    "obsidian-cli": "off",
-    "obsidian-markdown": "off",
-    "process-pdf": "off"
-  },
   "hooks": {
     "PreToolUse": [
       {
@@ -65,20 +54,13 @@
     "astral@astral-sh": true,
     "chrome-devtools-mcp@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": false,
-    "claude-code-setup@claude-plugins-official": false,
-    "claude-md-management@claude-plugins-official": false,
-    "code-review@claude-plugins-official": false,
     "code-simplifier@claude-plugins-official": false,
     "commit-commands@claude-plugins-official": true,
-    "feature-dev@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": false,
     "hookify@claude-plugins-official": true,
-    "huggingface-skills@claude-plugins-official": false,
     "learning-output-style@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": false,
     "plugin-dev@claude-plugins-official": false,
-    "pr-review-toolkit@claude-plugins-official": false,
-    "python-ruff@claude-code-local-plugins": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "session-report@claude-plugins-official": false,
@@ -86,7 +68,32 @@
     "swift-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": false
   },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "tlsTerminate": {},
+      "allowedDomains": ["api.osv.dev", "pypi.org", "*.pythonhosted.org"],
+      "allowUnixSockets": ["~/.gnupg/S.gpg-agent", "~/.gnupg/S.keyboxd"]
+    },
+    "filesystem": {
+      "allowWrite": ["~/.gnupg"],
+      "denyWrite": [
+        "~/.gnupg/private-keys-v1.d",
+        "~/.gnupg/openpgp-revocs.d",
+        "~/.gnupg/common.conf",
+        "~/.gnupg/gpg.conf",
+        "~/.gnupg/gpg-agent.conf"
+      ],
+      "denyRead": ["~/.gnupg/private-keys-v1.d", "~/.gnupg/openpgp-revocs.d"]
+    }
+  },
   "alwaysThinkingEnabled": true,
   "tui": "fullscreen",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "marketplaces": [
+    {
+      "name": "claude-code-local-plugins",
+      "source": "${HOME}/Develop/claude-code-rules/"
+    }
+  ]
 }

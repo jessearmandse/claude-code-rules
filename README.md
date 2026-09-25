@@ -212,7 +212,7 @@ The settings file configures these hooks for your Claude Code setup:
         "hooks": [
           {
             "type": "command",
-            "command": "uv run ${HOME}/Develop/claude-code/hooks/bash_command_validator.py"
+            "command": "uv run ${HOME}/Develop/claude-code-rules/hooks/bash_command_validator.py"
           }
         ]
       },
@@ -221,7 +221,7 @@ The settings file configures these hooks for your Claude Code setup:
         "hooks": [
           {
             "type": "command",
-            "command": "uv run ${HOME}/Develop/claude-code/hooks/file_protection.py"
+            "command": "uv run ${HOME}/Develop/claude-code-rules/hooks/file_protection.py"
           }
         ]
       }
@@ -232,7 +232,7 @@ The settings file configures these hooks for your Claude Code setup:
         "hooks": [
           {
             "type": "command",
-            "command": "${HOME}/Develop/claude-code/skills/marimo-check/scripts/marimo-check.sh"
+            "command": "${HOME}/Develop/claude-code-rules/skills/marimo-check/scripts/marimo-check.sh"
           }
         ]
       }
