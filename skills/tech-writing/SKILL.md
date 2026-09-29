@@ -155,7 +155,7 @@ future`, `latest`, `new`, `newer`, `now`, `old`, `older`, `presently`,
 Time-based words are fine in release notes, blog posts, and other time-stamped
 content, and `soon` is fine for a state change ("The VM goes offline soon after
 you send the shutdown command"). If you must use `new`, give a reference point:
-"The January 14, 2021 release of BigQuery includes a new resource panel."
+"The January 14, 2021 release of Amazon Athena includes a new resource panel."
 
 **Never pre-announce.** Don't document future features or products, even
 innocuously, without legal approval.

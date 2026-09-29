@@ -11,8 +11,8 @@ software, service, feature, or open source community that defines the term.
 
 - In a Kubernetes context, follow the Kubernetes docs: "A Job creates one or more
   Pods."
-- Outside that context, ordinary words stay lowercase: "The Cloud Scheduler job
-  publishes a message to a Pub/Sub topic."
+- Outside that context, ordinary words stay lowercase: "The EventBridge schedule
+  publishes a message to an Amazon SNS topic."
 - If an official name starts lowercase, keep it lowercase even at the start of a
   sentence—but it's better to rewrite: "You can use macOS to run the app," not
   "macOS can run the app."
@@ -25,22 +25,22 @@ documents about that feature, and match a UI label when you're referring to one.
 **Don't shorten.** Use the full trademarked name. Don't abbreviate except to match
 a UI label, and then make clear you mean the product and not something else with a
 similar name. Also consider whether you need the product name throughout—once
-you've established that you're discussing Anthos Service Mesh, you can frame most
-of the document around the concept of a service mesh.
+you've established that you're discussing Amazon Elastic Kubernetes Service, you
+can frame most of the document around the concept of a Kubernetes cluster.
 
 **Articles.** Don't put `the` before a product name unless the name modifies
 something else. Do use `the` before tool and API names.
 
-- Recommended: Using Cloud Datastore with Cloud Dataproc
-- Recommended: The Cloud Datastore options page
-- Recommended: The Google Cloud console / The Transcoder API / The `gcloud` CLI
-- Not recommended: Using the Cloud Datastore with Cloud Dataproc
+- Recommended: Using Amazon DynamoDB with Amazon EMR
+- Recommended: The Amazon DynamoDB settings page
+- Recommended: The AWS Management Console / The Amazon S3 API / The AWS CLI
+- Not recommended: Using the Amazon DynamoDB with Amazon EMR
 
 Pick the indefinite article by the sound of the product name in context: "An
-Anthos Service Mesh environment", "A Service Mesh environment".
+AWS Lambda function", "A Lambda function".
 
-**`service`.** It's fine to call Google products services—"the Google Kubernetes
-Engine service". If `services` becomes ambiguous, use the product names.
+**`service`.** It's fine to call AWS products services—"the Amazon EKS
+service". If `services` becomes ambiguous, use the product names.
 
 **Never use a product or feature name as a verb.**
 
@@ -215,6 +215,6 @@ Never `foo`, `bar`, or `baz`. Where you need several, append a numbering scheme:
 `staging`, `frontend-development`, `backend-development`, `production-1`,
 `production-2`.
 
-### Service account IDs
+### AWS account IDs
 
-Use the numeric ID `123456789012345678901`.
+Use the 12-digit ID `123456789012`.

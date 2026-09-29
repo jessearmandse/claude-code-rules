@@ -46,8 +46,8 @@ is fixed. Keep the original capitalization of outside works.
 - Don't reuse the same link text for different targets in one document.
 - Keep it short—never a full sentence or paragraph.
 
-Recommended: You can use [Cloud Scheduler and Cloud Functions] to manage task
-scheduling on Compute Engine.
+Recommended: You can use [Amazon EventBridge Scheduler and AWS Lambda] to manage
+task scheduling on Amazon EC2.
 
 Not recommended: See [this blog post].
 
@@ -69,17 +69,18 @@ text.
 ### Include abbreviations in link text
 
 If the text includes an abbreviation in parentheses, put both the long form and
-the abbreviation inside the link: `Google Kubernetes Engine (GKE)`.
+the abbreviation inside the link:
+`Amazon Elastic Kubernetes Service (Amazon EKS)`.
 
 ### Link to commands
 
 Include the description of the code element inside the link text, unless it reads
 awkwardly.
 
-- Recommended: run the [`gcloud instances create` command] with the
-  [`--hostname` flag].
-- Not recommended: run the [`gcloud instances create`] command with the
-  [`--hostname`] flag.
+- Recommended: run the [`aws ec2 run-instances` command] with the
+  [`--instance-type` option].
+- Not recommended: run the [`aws ec2 run-instances`] command with the
+  [`--instance-type`] option.
 - Recommended: This service supports the [`GET`, `HEAD`, and `OPTIONS` methods].
 - Not recommended: This service supports the [`GET` method], [`HEAD` method], and
   [`OPTIONS` method].
@@ -94,7 +95,7 @@ why the reader would follow it. Use `about`, never `on`. Use `see`, not `refer
 to`.
 
 - Recommended: For more information about task scheduling, see [Reliable task
-  scheduling on Google Compute Engine].
+  scheduling on Amazon EC2].
 - Not recommended: For more information on indexes, see [Manage indexes].
 
 Make the explanation specific without repeating the link text.

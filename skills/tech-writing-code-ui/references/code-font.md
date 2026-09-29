@@ -16,7 +16,7 @@ Not exhaustive.
 
 | Item | Example |
 | --- | --- |
-| Attribute names and values | The `imageURL` attribute contains the path for the image file—for example, `https://www.example.com/images/product.jpg`. You can create a VM using the `e2-highcpu-16` machine type in the `us-central1-a` region. |
+| Attribute names and values | The `imageURL` attribute contains the path for the image file—for example, `https://www.example.com/images/product.jpg`. You can launch an instance using the `c5.4xlarge` instance type in the `us-east-1a` Availability Zone. |
 | Class names | The `SnapshotDiskOperator` class includes the `generate_snapshot_name` method. |
 | Command output | The output is similar to the following: `Found sysprep-specialize-script-ps1 in metadata.` |
 | Command-line utility names | You can use the `kubectl` tool to define a network policy. |
@@ -32,7 +32,7 @@ Not exhaustive.
 | HTTP content-type values | The `Content-Type` header must be set to `application/fhir+json`. |
 | HTTP status codes | The HTTP `500 Internal Server Error` status code indicates... |
 | HTTP verbs | You can use a `POST` request. |
-| IAM role names | Grant the service account the `roles/cloudfunctions.invoker` role. |
+| IAM role names | Assume the `OrganizationAccountAccessRole` role in the member account. |
 | IP addresses | The other nodes should contact this host on IP address `10.10.10.10`. |
 | Language keywords | ...after the `FROM` keyword in the format `PROJECT_NAME.DATASET.TABLE_NAME`. |
 | Method and function names | The `ST_GEOPOINT` function uses longitude and latitude. To fetch the status, call the `get_job_status` method. |

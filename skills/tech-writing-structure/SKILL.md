@@ -22,7 +22,7 @@ Sentence case, no trailing period, descriptive and unique.
 | Content type | Form | Recommended | Not recommended |
 | --- | --- | --- | --- |
 | Task | Bare infinitive (base-form verb) | Create an instance | Creating an instance |
-| Concept | Noun phrase, not starting with `-ing` | Migration to Google Cloud | Migrating to Google Cloud |
+| Concept | Noun phrase, not starting with `-ing` | Migration to AWS | Migrating to AWS |
 | Optional section | `Optional:` prefix | Optional: Customize your alias | Customize your alias (optional) |
 
 Mixing task and conceptual headings in one document is fine—phrase each
@@ -31,7 +31,7 @@ according to its own section.
 Avoid an `-ing` form as the first word of any heading: those forms translate
 inconsistently and eat characters in constrained spaces. `Billing` and `Pricing`
 are acceptable when there's no alternative, and an `-ing` form later in the
-heading is fine ("Introduction to BigQuery monitoring").
+heading is fine ("Introduction to Amazon Redshift monitoring").
 
 **Rules:**
 
@@ -183,8 +183,8 @@ essentials:
 - Include "and then press **Enter**" inside the step, not as a separate step.
 - No keyboard shortcuts in procedures—"Copy the command, and then paste it".
 - No `please`. No `simply`, `easily`, or `quickly`.
-- Avoid "run the following command"—say what the command does: "In Cloud
-  Shell, deploy the load generator:".
+- Avoid "run the following command"—say what the command does: "In AWS
+  CloudShell, deploy the load generator:".
 - When there's more than one way, document the best one. Prefer the procedure
   that works with a keyboard alone, then the shortest.
 - Don't repeat a procedure—reference and link to it.
@@ -312,8 +312,8 @@ Full detail in [references/linking.md](references/linking.md). The essentials:
 - Introduce a standalone cross-reference with "For more information, see..." or
   "For more information about..., see...". Use `about`, never `on`. Use `see`,
   not `refer to`.
-- Include both the long form and the abbreviation in link text: `Google
-  Kubernetes Engine (GKE)`.
+- Include both the long form and the abbreviation in link text: `Amazon
+  Elastic Kubernetes Service (Amazon EKS)`.
 - Punctuation, quotation marks, and italics go outside the link.
 - Explain unexpected behavior: downloads (name the file type), mailto links,
   same-page jumps, links to another page's section.

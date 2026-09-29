@@ -63,7 +63,7 @@ C and D." Also acceptable in FAQ questions and in signed commentary.
 
 Future tense is fine for something genuinely later: "The file will be archived
 the next time the backup process runs." It's also right for asynchronous
-behavior: "A message is sent that will notify any Pub/Sub subscribers."
+behavior: "A message is sent that will notify any Amazon SNS subscribers."
 
 Never use future tense for what a product will do after the next release. Avoid
 the hypothetical `would`.
@@ -130,8 +130,7 @@ Choose `a` or `an` by the sound of the next word, not its letter. The guide's
 word list settles the contested cases: "a SQL", "a FHIR", "an SAP".
 
 Don't put `the` before a product name unless the name modifies something else.
-Do use `the` before tool and API names: "The Transcoder API", "The `gcloud`
-CLI". See `tech-writing-code-ui` for product names.
+Do use `the` before tool and API names: "The Amazon S3 API", "The AWS CLI". See `tech-writing-code-ui` for product names.
 
 ### Prepositions
 
@@ -198,7 +197,7 @@ Standard US English plurals. Never `'s`.
 - Long or complex subjects: check agreement. "Confirm that the number of entries
   listed in the directory **is** accurate."
 - Subjects joined by `and` or `or`: "The request payload and header information
-  **are** logged." "Either the API keys or service account **wasn't**
+  **are** logged." "Either the API keys or the IAM user **wasn't**
   authenticated."
 - `one or more` takes a plural; `more than one` takes a singular. "If one or
   more tests fail..." "You can create more than one instance at a time."

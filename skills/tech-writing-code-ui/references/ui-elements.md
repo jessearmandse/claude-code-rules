@@ -35,7 +35,7 @@ you can open and close (Android Studio's **View > Tool Windows**).
 
 **Page**—preferred for a web page, and for a subpage of a console.
 
-- Recommended: In the Google Cloud console, go to the **Deployments** page.
+- Recommended: In the CodeDeploy console, go to the **Deployments** page.
 - Not recommended: ...go to the **Deployments** window.
 
 **Dialog**—a smaller window, usually detached, appearing in front of the main
@@ -47,7 +47,7 @@ window. Not a "pop-up window".
 usually coupled to surrounding regions, where a window is separate and hideable.
 Never call a pane a window, section, area, or column.
 
-- Recommended: In the **Create service account** pane, click **New**.
+- Recommended: In the **Create user** pane, click **Next**.
 
 **Section**—a labeled grouping of options and controls, usually inside a
 window, pane, or panel. Never call a section an area or a column.
@@ -105,7 +105,7 @@ A control—usually a pane or window—holding links to pages in an application
 or site. Not a navigation bar, navigation pane, navigation panel, or navigation
 window.
 
-- Recommended: In the BigQuery navigation menu, click **Scheduled queries**.
+- Recommended: In the Athena navigation menu, click **Saved queries**.
 
 ### Toolbar
 
@@ -113,7 +113,8 @@ A set of buttons for common actions. A toolbar button that opens a menu is a
 **menu button**. Name the toolbar when the reader might need help finding a
 button.
 
-- Recommended: On the Google Cloud console toolbar, click **Notifications**.
+- Recommended: On the AWS Management Console navigation bar, click
+  **Notifications**.
 - Recommended: Click **Notifications**.
 
 ### Buttons and icons
@@ -145,7 +146,7 @@ Drop a trailing ellipsis from a label: `Browse ...` is documented as **Browse**.
 for hard-to-find elements, in order of preference:
 
 1. Use the icon along with its tooltip name: "Click **Refresh**."
-2. Add context: "On the Cloud Run toolbar, click **Refresh**."
+2. Add context: "On the Amazon ECS toolbar, click **Refresh**."
 3. Add a screenshot.
 
 ### Tab
@@ -161,9 +162,6 @@ font.
 
 - Recommended: In the **Owner** box, enter your name.
 - Recommended: In the **Name** box, enter `wsfc-1`.
-
-In Google Cloud and Google Workspace documentation, use **field** instead of box:
-"In the **Instance** field, specify a value less than 64 characters long."
 
 ### List box, combo box, spin box
 

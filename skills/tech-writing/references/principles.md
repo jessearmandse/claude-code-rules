@@ -133,8 +133,8 @@ Written in US English, read and machine-translated worldwide.
   **Translation** converts language. **Internationalization** designs to
   minimize localization effort.
 - Simple words: `start` not `commence`, `so` not `consequently`, `use` not
-  `utilize` or `leverage`. A special sense is fine ("Spanner utilizes up to
-  100% of available CPU").
+  `utilize` or `leverage`. A special sense is fine ("Amazon Aurora utilizes up
+  to 100% of available CPU").
 - One word for a phrase: `some` or `many`, not `a number of`.
 - Short sentences. English is often shorter than its translations, so a
   long English sentence becomes a very long translated one.

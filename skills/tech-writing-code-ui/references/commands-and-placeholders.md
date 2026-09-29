@@ -4,7 +4,7 @@
 
 - **Link to the command reference** inline, in the text that introduces the
   command or the series of steps: "To connect to the instance, use the
-  [`gcloud compute ssh` command]:".
+  [`aws ssm start-session` command]:".
 - **Use as few arguments as possible.** Work out which arguments the task
   actually needs in the recommended path, and let the reference carry the rest.
 - **Provide a click-to-copy example the reader doesn't have to edit.** Ideally the
@@ -22,7 +22,7 @@ pastes them. Keep them out of copyable blocks.
   align.
 - Every line except the last must end with the continuation character, or the
   command won't run:
-  - Linux and Cloud Shell: a space then a backslash (` \`)
+  - Linux, macOS, and AWS CloudShell: a space then a backslash (` \`)
   - Windows: a space then a caret (` ^`)
 - Format placeholder text as a placeholder, and follow the command with a
   descriptive list of the placeholders.
@@ -66,11 +66,12 @@ ssh-rsa KEY_VALUE USERNAME
 
 ## Optional arguments
 
-Square brackets, one pair per optional item. Here `GROUP` is required and the
-other two are optional:
+Square brackets, one pair per optional item. Here `INSTANCE_ID` is required and
+the other two are optional:
 
 ```
-gcloud dns GROUP [GLOBAL_FLAG] [FILENAME]
+aws ec2 describe-instance-status --instance-ids INSTANCE_ID \
+    [--include-all-instances] [--region REGION]
 ```
 
 ## Mutually exclusive arguments
@@ -93,7 +94,7 @@ right side requires `--bucket` with an optional `--source`:
 Three dots, no spaces:
 
 ```
-gcloud dns GROUP [GLOBAL_FLAG ...]
+aws ec2 describe-instances [--instance-ids INSTANCE_ID ...]
 ```
 
 ## Optional arguments in click-to-copy commands
@@ -103,33 +104,34 @@ Pick one of these four approaches instead of shipping breakable characters:
 **1. Remove the optional arguments.** Use only what the common case needs, and
 link to the reference.
 
-> To get an aggregate list of all VM instances in all zones for a project, use
-> the `gcloud compute instances list` command:
+> To list all EC2 instances in the default Region for your profile, use the
+> `aws ec2 describe-instances` command:
 >
 > ```
-> gcloud compute instances list
+> aws ec2 describe-instances
 > ```
 >
-> If you want to narrow the list to a specific zone, use the previous command
-> with the `--zones` flag.
+> If you want to narrow the list to a specific Availability Zone, use the
+> previous command with the `--filters` option.
 
 **2. Use a separate code block per option.**
 
-> To create a bootable Compute Engine image, use the
-> `gcloud compute images import` command:
+> To launch an EC2 instance, use the `aws ec2 run-instances` command:
 >
 > ```
-> gcloud compute images import IMAGE_NAME \
->     --source-file=SOURCE_FILE
+> aws ec2 run-instances \
+>     --image-id AMI_ID \
+>     --instance-type INSTANCE_TYPE
 > ```
 >
-> If you're importing an image with an existing license, specify the `--byol`
-> flag:
+> If you want to connect to the instance over SSH with an existing key pair,
+> specify the `--key-name` option:
 >
 > ```
-> gcloud compute images import IMAGE_NAME \
->     --source-file=SOURCE_FILE \
->     --byol
+> aws ec2 run-instances \
+>     --image-id AMI_ID \
+>     --instance-type INSTANCE_TYPE \
+>     --key-name KEY_PAIR_NAME
 > ```
 
 **3. Document the options as separate tasks**, each under its own heading.
@@ -137,15 +139,18 @@ link to the reference.
 **4. Tell the reader the command contains optional arguments.** When you must
 include the notation, say so when introducing the command:
 
-> ...use the `gcloud compute instance-groups managed create-instance` command with
-> one or multiple `--stateful-disk` flags. In the following example, you
-> optionally specify the `auto-delete` subflag to keep or discard each disk when
-> the VM is permanently deleted:
+> ...use the `aws autoscaling create-auto-scaling-group` command with the
+> `--launch-template` option. In the following example, you optionally specify
+> the `Version` key to pin a launch template version instead of using the
+> default version:
 >
 > ```
-> gcloud compute instance-groups managed create-instance NAME \
->     --instance=VM_NAME \
->     --stateful-disk=device-name=DEVICE_NAME,source=DISK[,auto-delete=DELETE_RULE]
+> aws autoscaling create-auto-scaling-group \
+>     --auto-scaling-group-name GROUP_NAME \
+>     --launch-template LaunchTemplateId=TEMPLATE_ID[,Version=VERSION] \
+>     --min-size MIN_SIZE \
+>     --max-size MAX_SIZE \
+>     --vpc-zone-identifier SUBNET_IDS
 > ```
 
 Follow it with a concrete example that has no notation.
@@ -178,41 +183,42 @@ instead.
 
 ## Command-line terminology
 
-- Don't map `gcloud` CLI nomenclature onto Linux command nomenclature.
+- Don't map AWS CLI nomenclature onto Linux command nomenclature.
 - Linux commands are complicated. Describe what the whole command does rather
   than naming each element.
 - Ask whether the reader actually needs the name of a command-line element, or
   whether explaining the command is enough.
 
-### gcloud commands
+### AWS CLI commands
 
 ```
-gcloud GROUP | COMMAND [--account=ACCOUNT] [--configuration=CONFIGURATION] \
-    [--flatten=[KEY,...]][--format=FORMAT] [--help] [--project=PROJECT_ID] \
-    [--quiet, -q][--verbosity=VERBOSITY; default="warning"] [--version, -v]
+aws [--debug] [--output=FORMAT] [--profile=PROFILE] [--query=QUERY] \
+    [--region=REGION] COMMAND SUBCOMMAND [PARAMETERS ...]
 ```
 
-The `gcloud` syntax distinguishes a **command** from a **command group**, but in
-documentation, command-line contents are generally called commands. A **flag** is
-any element other than the command or group name. A command or flag can take an
-**argument**, such as a region value.
+The AWS CLI syntax distinguishes a **command**—the service, such as `ec2`—from a
+**subcommand**—the operation, such as `run-instances`—but in documentation,
+command-line contents are generally called commands. An **option** is any element
+that starts with `--`; the reference calls a subcommand's options its
+**parameters**, and the options that apply to every command **global options**.
+An option can take an **argument**, such as a Region code.
 
 In the following command:
 
 ```
-gcloud ml-engine jobs submit training ${JOB_NAME} \
-    --package-path=trainer \
-    --module-name=trainer.task \
-    -- \
-    --data_dir=gs://${BUCKET}/data
+aws ec2 run-instances \
+    --image-id ${AMI_ID} \
+    --instance-type t3.micro \
+    --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=web}]' \
+    --region us-east-1
 ```
 
-- `ml-engine` is a command group; `jobs` is an `ml-engine` command group;
-  `submit` is a `jobs` command group; `training` is a `submit` command.
-- `${JOB_NAME}` is an argument referring to an environment variable set earlier.
-- `--package-path` is a flag set to a path.
-- `--` in isolation separates the `gcloud` arguments from the user arguments that
-  follow.
+- `ec2` is a command; `run-instances` is an `ec2` subcommand.
+- `${AMI_ID}` is an argument referring to an environment variable set earlier.
+- `--instance-type` is an option set to an instance type.
+- `--tag-specifications` takes a value in shorthand syntax. The quotation marks
+  stop the shell from expanding the brackets and braces.
+- `--region` is a global option; it works with any subcommand.
 
 `option` works as a catchall term when you don't want to drag the reader into
 specialized nomenclature.
@@ -257,8 +263,8 @@ context of process control.
 ## Placeholders
 
 A placeholder represents a value the reader must replace, or—in example output—a
-value that varies. Give it a descriptive name: `PROJECT_ID` represents a
-project ID; `HTTP_RESPONSE_CODE` in output represents a response code the reader
+value that varies. Give it a descriptive name: `ACCOUNT_ID` represents an
+AWS account ID; `HTTP_RESPONSE_CODE` in output represents a response code the reader
 isn't expected to set.
 
 - In general don't use a bare `x` or a run of `x`s. Where a run of `x`s is the
@@ -280,9 +286,10 @@ isn't expected to set.
 
   ```html
   <pre>
-  gcloud compute forwarding-rules create <var>FORWARDING_RULE_NAME</var> \
-      --global | --region=<var>REGION</var> \
-      --network=<var>NETWORK</var>
+  aws elbv2 create-listener \
+      --load-balancer-arn <var>LOAD_BALANCER_ARN</var> \
+      --protocol HTTP [--port <var>PORT</var>] \
+      --default-actions Type=forward,TargetGroupArn=<var>TARGET_GROUP_ARN</var>
   </pre>
   ```
 
@@ -309,14 +316,14 @@ document nobody reads start to finish.
 
 **One placeholder:**
 
-> Stream the build logs to the Google Cloud console:
+> Stream the build logs to your terminal:
 >
 > ```
-> gcloud builds log --stream=BUILD_ID
+> aws logs tail /aws/codebuild/PROJECT_NAME --follow
 > ```
 >
-> Replace `BUILD_ID` with the ID of the `WORKING` build that you copied in the
-> preceding step.
+> Replace `PROJECT_NAME` with the name of the CodeBuild project that you created
+> in the preceding step.
 
 **Two or more:** follow the command with a list, introduced by "Replace the
 following:", in the order the placeholders appear. Explain each one even when the
@@ -325,20 +332,18 @@ description starting lowercase. Introduce an example inside a description with a
 em dash or `such as`.
 
 > ```
-> bq mk \
->     --project_id=ADMIN_PROJECT_ID \
->     --location=LOCATION \
->     --target_job_concurrency=CONCURRENCY \
->     --reservation \
->     RESERVATION_NAME
+> aws s3api create-bucket \
+>     --bucket BUCKET_NAME \
+>     --region REGION \
+>     --create-bucket-configuration LocationConstraint=REGION \
+>     --profile PROFILE_NAME
 > ```
 >
 > Replace the following:
 >
-> - `ADMIN_PROJECT_ID`: the project that owns the reservation
-> - `LOCATION`: the location of the reservation
-> - `CONCURRENCY`: the maximum concurrency target
-> - `RESERVATION_NAME`: the name of the reservation
+> - `BUCKET_NAME`: a globally unique name for the bucket
+> - `REGION`: the Region to create the bucket in, such as `eu-west-1`
+> - `PROFILE_NAME`: the named profile with permission to create buckets
 
 ### Placeholders in output
 

@@ -1,7 +1,9 @@
 # Word list (curated)
 
 A curated subset of the Google developer documentation style guide word list
-(598 entries in the original; 271 flagged terms plus 41 high-traffic entries here).
+(598 entries in the original; about 300 flagged and high-traffic entries here).
+Entries that only govern Google Cloud product names are omitted, and examples
+that named Google Cloud products use AWS equivalents.
 Full list: https://developers.google.com/style/word-list
 
 Two levels of guidance appear in the source:
@@ -124,7 +126,7 @@ Use when referring to pressing a key or a key combination to cause an action to 
 
 **enable**
 
-In procedures, use the appropriate label and action for the UI element that the user interacts with. When describing a user action or the state of a UI element, use a more precise term where possible. It's OK to use enable when not referring to a person. For turning on or activating an option or feature, use enable or turn on consistently: - Use the same term in introductory text as described in the procedure. - Use the same term throughout the document unless there's a difference in the UI elements for different procedures. Recommended: To enable the API, click the toggle. Recommended: Enable the API for your project. For making it feasible to do something, use lets you. Recommended: The API lets you detect features in images. Not recommended: The API enables you to detect features in images. Not recommended: The API allows you to detect features in images. In Google Workspace documentation, if possible, use turn on or on instead. If referring to the state of a UI element, use available.
+In procedures, use the appropriate label and action for the UI element that the user interacts with. When describing a user action or the state of a UI element, use a more precise term where possible. It's OK to use enable when not referring to a person. For turning on or activating an option or feature, use enable or turn on consistently: - Use the same term in introductory text as described in the procedure. - Use the same term throughout the document unless there's a difference in the UI elements for different procedures. Recommended: To enable the API, click the toggle. Recommended: Enable the API for your project. For making it feasible to do something, use lets you. Recommended: The API lets you detect features in images. Not recommended: The API enables you to detect features in images. Not recommended: The API allows you to detect features in images. If referring to the state of a UI element, use available.
 
 **turn on**
 
@@ -144,7 +146,7 @@ In most cases, you can omit drop-down from phrases like drop-down list or drop-d
 
 **console**
 
-Don't use in isolation. Instead, use the name of the specific console, such as the Google Cloud console or the Google Admin console. Use the before the name of a console. After giving the full name of a console, you can use a shortened version of the name, such as the Admin console. If you're only discussing the Google Cloud console, after giving the full name you can refer to the console. To refer to a sub-page of a console, use the term page. If a specific term for a browser-based interface is unavailable, use web interface.
+Don't use in isolation. Instead, use the name of the specific console, such as the AWS Management Console or the Amazon EC2 console. Use the before the name of a console. After giving the full name of a console, you can use a shortened version of the name, such as the EC2 console. If you're only discussing the AWS Management Console, after giving the full name you can refer to the console. To refer to a sub-page of a console, use the term page. If a specific term for a browser-based interface is unavailable, use web interface.
 
 **check**
 
@@ -160,7 +162,7 @@ Avoid using native to refer to people. When referring to software products, try 
 
 **master**
 
-Use with caution. Never use in conjunction with slave. Where possible, replace master with a specific term that is accurate for the context, such as primary, main, original, parent, initiator, driver, controller, manager, mixer, aggregator, publisher, leader, or active. Guidance | Recommended | Not recommended | Don't use master in conjunction with slave in any context. | Cloud SQL primary/replica | Cloud SQL master/slave | | Avoid using master where possible. | - GKE control plane - Jenkins controller - root key (in security) - primary key (in databases) | - GKE master plane - Jenkins master - master key (in security) - master key (in databases) | If the command or code that you're documenting uses the literal word master, then use this word only in direct reference to the code item (formatted as code), make it clear what you're referring to, and use the new term thereafter. See also slave.
+Use with caution. Never use in conjunction with slave. Where possible, replace master with a specific term that is accurate for the context, such as primary, main, original, parent, initiator, driver, controller, manager, mixer, aggregator, publisher, leader, or active. Guidance | Recommended | Not recommended | Don't use master in conjunction with slave in any context. | Amazon RDS primary/replica | Amazon RDS master/slave | | Avoid using master where possible. | - Amazon EKS control plane - Jenkins controller - root key (in security) - primary key (in databases) | - Amazon EKS master plane - Jenkins master - master key (in security) - master key (in databases) | If the command or code that you're documenting uses the literal word master, then use this word only in direct reference to the code item (formatted as code), make it clear what you're referring to, and use the new term thereafter. See also slave.
 
 **slave**
 
@@ -201,7 +203,6 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | and so on | Avoid using and so on whenever possible. |
 | anti-pattern | Avoid using anti-pattern, particularly as a standalone heading. Instead, consider using a more specific and broadly understood term. |
 | API | Use API to refer to either a web API or a language-specific API. Don't use API when referring to a method or a class. |
-| API Console, APIs console, developer console, dev console, or Google API Console | Don't use. Instead, refer to the Google APIs Explorer or to the Google Cloud console. |
 | as of this writing | Avoid because this phrase is implied. The phrase can also prematurely disclose product or feature strategy or inappropriately imply that a product or feature might change ... |
 | authN, authZ | Don't use. Instead, use authentication or authorization. |
 | autoupdate | Don't use. Instead, use automatically update. |
@@ -229,11 +230,9 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | cellular data | Don't use. Instead, use mobile data. |
 | cellular network | Don't use. Instead, use mobile network. |
 | chubby | Don't use. Instead, use a word that clearly explains what you mean, such as unused or overextended. |
-| CLI | Don't use CLI generically to refer to a command-line interface. Instead, refer to the specific command-line interface, such as the Google Cloud CLI. |
+| CLI | Don't use CLI generically to refer to a command-line interface. Instead, refer to the specific command-line interface, such as the AWS CLI. |
 | click here | Don't use. For information and alternatives, see Avoid vague link text. |
 | client | In REST and RPC API documentation, client is short for client app—that is, the app that the developer is writing. Don't use client as an abbreviation for client library; |
-| Cloud | Don't use as short for Google Cloud. For generic references such as the cloud or hybrid cloud, use lowercase. |
-| Cloud console | Don't use. Instead, refer to the full name Google Cloud console. |
 | cold | When possible, avoid jargon like cold failover, cold standby, and cold spare. |
 | compliant, compliance | Use with caution. A claim that a product or its output is compliant with a standard is a strong statement. |
 | comprise | Don't use. Instead, use consist of, contain, or include. |
@@ -248,7 +247,6 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | currently | Avoid because this word is implied. The word can also prematurely disclose product or feature strategy or inappropriately imply that a product or feature might change. |
 | Cyber Monday | Avoid unless explicitly referring to an event in the US. Instead use peak scale event. |
 | dash | A dash (`—`) isn't the same character as a hyphen (`-`). The characters are used for different purposes. Therefore, don't use the word dash to refer to a hyphen. |
-| dashboard | Don't use to refer to the Google Cloud console. |
 | deficient | Don't use to refer to a person. OK to use to refer to a condition of a computer system. |
 | deformed | Don't use to refer to a person. OK to use to refer to a condition of a computer system or inanimate object. |
 | demilitarized zone (DMZ) | Don't use. Instead, use a more precise term like perimeter network. |
@@ -277,7 +275,6 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | fat | Don't use. Instead, use a precise modifier that conveys the appropriate meaning. |
 | female adapter | Don't use. Instead, use a genderless word like socket. |
 | final solution | Don't use. Instead, use solution as a standalone term or, depending on the context, definitive, optimal, best, or last solution. |
-| firewalls | Don't use in Compute Engine or networking documentation. Instead, use firewall rules. |
 | first class, first-class, first-class citizen | Don't use first class or first-class citizen. Instead, use another term that's appropriate for the context, such as higher-order, anonymous, or nested, or loosely describ ... |
 | foo | Avoid when possible even though it's a common term in the developer community. Instead, use a clearer and more meaningful placeholder name. |
 | for instance | Don't use the phrase for instance to introduce examples to avoid confusion with the noun instance. Instead, use for example, like, or such as. |
@@ -290,8 +287,6 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | ghetto | Don't use. Instead use more precise terms like clumsy, workaround, or inelegant to refer to code that isn't in a production-ready state. |
 | gimp, gimpy | Don't use. Instead, use precise, non-figurative language to refer to a deficiency in a component. |
 | Google, Googling | Don't use as a verb or gerund. Instead, use search with Google. |
-| Google API Console, Google APIs Console | Don't use. |
-| Google Developers Console | Don't use. |
 | grandfather clause, grand-father clause, grand father clause | Don't use. See grandfathered. |
 | grandfathered | Don't use to refer to something that is allowed to violate a rule because it predates the rule. |
 | gray-box, grey-box | Avoid using gray-box, graybox, or gray box to describe testing. |
@@ -314,8 +309,6 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | housekeeping, house keeping, house-keeping | Don't use. Instead, use less figurative and more precise terms, such as maintenance and cleanup. |
 | hover | Don't use. Instead use hold the pointer over. |
 | in order to | Avoid in order to; instead, use to. Use in order to when needed to clarify meaning or to make something easier to read. |
-| Interconnect connection | Only use Interconnect connection relative to a product as follows: - CDN Interconnect connection - Cloud Interconnect connection - Dedicated Interconnect connection - Par ... |
-| interconnect type | Don't use. Instead, use connection type. Examples of connection types are a dedicated connection or a connection provided by a service provider. |
 | interface | OK to use as a noun. Don't use as a verb. Instead, use interact, talk, speak, communicate, or other similar terms. |
 | jank, janky | Use only to refer to a glitch or problem with graphics that is caused by a loss of data or inadequate refresh rate. Don't use otherwise. |
 | just | Avoid. Usually, just is a filler word that you can delete without affecting your meaning. |
@@ -372,7 +365,6 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | pets versus cattle, pets vs. cattle, pets v. cattle | Don't use. Instead, use more precise terms like persistent versus dynamic or manually configured versus automated. |
 | please | Don't use please in the normal course of explaining how to use a product, even if you're explaining a difficult task. Don't use the phrase please note. |
 | pop-up, popup | Don't use. To describe a window that appears and asks for, or presents, additional information, use dialog. |
-| portal | Don't use to refer to the Google Cloud console. |
 | possible | Don't use possible or impossible to mean you can or you can't. |
 | postmortem | Avoid in general usage. Instead, use retrospective. In disaster recovery (DR) and DevOps contexts, use blameless postmortem. |
 | practitioner | Avoid using without any supporting information to define the roles that you're referring to. |
@@ -433,7 +425,6 @@ Avoid when possible. Instead, use words like stop, exit, cancel, or end. For exc
 | utilize, utilization | Use with caution. Don't use utilize when you mean use. It's OK to use utilize or utilization when referring to the quantity of a resource being used. |
 | via | Don't use. |
 | vice versa | Don't use. Write out the relationship explicitly. To emphasize the reciprocal or contrasting relationship, you can use a more precise term like conversely. |
-| VLAN attachment | Don't use the following: interconnect attachment (VLAN), Interconnect attachment, Cloud Interconnect attachment, or any variation thereof. |
 | voila | Don't use. |
 | voodoo | Don't use. Instead, use a term like mysterious, complicated, or nondeterministic. |
 | vs. | Don't use vs. as an abbreviation for versus; instead, use the unabbreviated versus. |

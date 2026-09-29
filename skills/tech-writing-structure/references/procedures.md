@@ -120,12 +120,12 @@ State the location—the tool, console, or field—before the action.
 Recommended:
 
 - In Google Docs, click **File > New > Document**.
-- In the Google Cloud console, go to the **Monitoring** page.
+- In the CloudWatch console, go to the **Alarms** page.
 
 Not recommended:
 
 - Click **File > New > Document** in Google Docs.
-- Go to the **Monitoring** page in the Google Cloud console.
+- Go to the **Alarms** page in the CloudWatch console.
 
 If a set of procedures is split across headings, restate the location in the
 first step of each procedure, even when it hasn't changed.
@@ -173,16 +173,16 @@ private key in a secure location. You need it later."
 
 | Guidance | Recommended | Not recommended |
 | --- | --- | --- |
-| The first sentence of a step includes an imperative verb. | Clone the repository that contains the sample data. | You need the project ID later in this document. Retrieve the project ID. |
+| The first sentence of a step includes an imperative verb. | Clone the repository that contains the sample data. | You need the account ID later in this document. Retrieve the account ID. |
 | Use complete sentences. | | |
-| Use parallel structure and consistent verb form. | Download the service account key to your local machine. Click **More**, and then click **Download**. | Download the service account key to your local machine by clicking **More** and then clicking **Download file**. |
+| Use parallel structure and consistent verb form. | Download the access key file to your local machine. Click **More**, and then click **Download**. | Download the access key file to your local machine by clicking **More** and then clicking **Download file**. |
 | `Optional:` as the first word of an optional step. | Optional: Type an arbitrary string... | (Optional) Type an arbitrary string... |
-| Set the context—tool or environment—and restate it in each procedure under a new heading. | In Cloud Shell, connect to the development cluster. / In the Google Cloud console, go to the **BigQuery** page. | |
+| Set the context—tool or environment—and restate it in each procedure under a new heading. | In AWS CloudShell, connect to the development cluster. / In the Athena console, go to the **Query editor** page. | |
 | Write in the order the reader follows. Location before action. | In Google Docs, click **File > New > Document**. | Click **File > New > Document** in Google Docs. |
 | Purpose before action. | To start a new document, click **File > New > Document**. | Click **File > New > Document** to start a new document. |
 | No directional language. If an element is hard to find, provide a screenshot. | Click **Menu**. / In the preceding diagram,... | Click the button with three lines. / In the diagram below, ... |
 | No `please`. | To open a document, click **File > Open**. | To open a document, please click **File > Open**. |
-| Avoid "run the following command"; say what the command does. | In Cloud Shell, deploy the load generator:... | In Cloud Shell, deploy the load generator by running the following command:... |
+| Avoid "run the following command"; say what the command does. | In AWS CloudShell, deploy the load generator:... | In AWS CloudShell, deploy the load generator by running the following command:... |
 | If the reader must press Enter, include it in the step. | Click the search box, type `custom function`, and then press **Enter**. | Two separate steps. |
 | Don't include keyboard shortcuts. | Copy the command, and then paste it... | Press Ctrl+C, and then press Ctrl+V... |
 | When there's more than one way, give only the best way. | | |

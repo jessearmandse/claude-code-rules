@@ -30,7 +30,7 @@ code font and bold—"In the **Network** list, select **`my-net-2`**."
 ### In code font
 
 Attribute names and values; class names; command output; command-line utility
-names (`gcloud`, `kubectl`); data types; database rows and columns; defined
+names (`aws`, `kubectl`); data types; database rows and columns; defined
 constants; DNS record types; HTML and XML element names (without angle brackets);
 enum names; environment variables; filenames, extensions, and paths; folders and
 directories; HTTP content-type values; HTTP status codes; HTTP verbs; IAM role
@@ -113,7 +113,7 @@ inconsistently cased, use sentence case for all of them: "Click **Refresh**", no
 | --- | --- |
 | In the **Name** field, enter an account name. | Name the account. |
 | To save the settings, click **Save**. | Save the settings. |
-| In the **Service account ID** field, enter a name. | Specify a **Service account ID**. |
+| In the **User name** field, enter a name. | Specify a **User name**. |
 
 **Provide context** when you name an element outside a procedure: "in the
 **Current jobs** section of the service console", not just "in the **Current
@@ -172,8 +172,8 @@ Full detail: [references/commands-and-placeholders.md](references/commands-and-p
 - Blocks: `<pre>` in HTML, a code fence in Markdown.
 - Break lines over 80 characters before a hyphen, double hyphen, underscore, or
   quotation mark; indent continuation lines by four spaces. Every line except the
-  last needs the continuation character—` \` on Linux and Cloud Shell, ` ^` on
-  Windows.
+  last needs the continuation character—` \` on Linux, macOS, and AWS
+  CloudShell, ` ^` on Windows.
 - Follow the command with an explanation of its placeholders.
 - Prompt symbols: start each line of a multi-line input block with the prompt.
   Never show the current directory before the prompt, but do add a new prompt
@@ -203,7 +203,7 @@ regular text font while the literals stay in code font.
 
 Under Google's default:
 
-- `UPPER_SNAKE_CASE`: `PROJECT_ID`, `API_NAME`. Never `api-name`, `apiName`, or
+- `UPPER_SNAKE_CASE`: `ACCOUNT_ID`, `API_NAME`. Never `api-name`, `apiName`, or
   `API name`.
 - No possessive adjectives: not `MY_API_NAME`, not `YOUR_API_NAME`.
 - Avoid a bare `x` or a run of `x`s, except where it's the standard (HTTP status
@@ -338,7 +338,7 @@ addresses, people's names, project names, or credit card numbers.
 -
   [references/commands-and-placeholders.md](references/commands-and-placeholders.md)—CLI
   syntax, click-to-copy rules, output, placeholder explanations, Linux and
-  gcloud terminology
+  AWS CLI terminology
 - [references/api-reference.md](references/api-reference.md)—API reference
   comment conventions
 - [references/naming-and-examples.md](references/naming-and-examples.md)—product
