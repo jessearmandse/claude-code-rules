@@ -71,19 +71,9 @@
   "sandbox": {
     "enabled": true,
     "network": {
-      "tlsTerminate": {},
-      "allowedDomains": ["api.osv.dev", "pypi.org", "*.pythonhosted.org"],
-      "allowUnixSockets": ["~/.gnupg/S.gpg-agent", "~/.gnupg/S.keyboxd"]
+      "allowedDomains": ["api.github.com", "api.osv.dev", "pypi.org", "*.pythonhosted.org"]
     },
     "filesystem": {
-      "allowWrite": ["~/.gnupg"],
-      "denyWrite": [
-        "~/.gnupg/private-keys-v1.d",
-        "~/.gnupg/openpgp-revocs.d",
-        "~/.gnupg/common.conf",
-        "~/.gnupg/gpg.conf",
-        "~/.gnupg/gpg-agent.conf"
-      ],
       "denyRead": ["~/.gnupg/private-keys-v1.d", "~/.gnupg/openpgp-revocs.d"]
     }
   },
