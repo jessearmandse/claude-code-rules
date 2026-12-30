@@ -1,22 +1,10 @@
-# Swift Concurrency (Reference Index)
+# Swift concurrency
 
-A detailed Swift concurrency guide split into focused references so agents can
-load only what they need.
+Choose the reference that matches the decision.
 
-**Learning or enabling it**
-
-- [Quickstart & concepts](concurrency-quickstart.md) — isolation domains, boundaries, regions
-- [Migrating to Swift 6](concurrency-migration.md) — step order for an existing codebase
-- [What changed in which version](concurrency-proposals.md) — behavior you can rely on, by release
-
-**Writing it**
-
-- [Data race safety & Sendable](concurrency-safety-sendable.md)
-- [Actors & isolation](concurrency-actors.md)
-- [Best practices](concurrency-best-practices.md) — design guidance for new code
-- [Worked examples](concurrency-examples.md) — longer end-to-end shapes
-
-**Fixing it**
-
-- [Testing, debugging, common errors](concurrency-debugging.md)
-- [Performance](concurrency-performance.md) — task cost, clocks, actor contention
+- [Toolchain checklist and migration](concurrency-quickstart.md) for compiler, manifest, language mode, build flags and deployment targets.
+- [Actors and execution](concurrency-actors.md) for default isolation, caller isolation, `@concurrent` and reentrancy.
+- [Sendable and transfers](concurrency-safety-sendable.md) for shared state, captures, `sending` and interop.
+- [Task ownership and cancellation](concurrency-application.md) for structured work, networking and performance.
+- [Debugging and tests](concurrency-debugging.md) for diagnostics, profiling and deterministic reproduction.
+- [Proposal guide](concurrency-proposals.md) for implementation versions and primary sources.
