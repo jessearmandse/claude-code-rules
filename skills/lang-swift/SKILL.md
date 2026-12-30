@@ -7,6 +7,11 @@ description: Modern Swift and SwiftUI development with native state management, 
 
 Write idiomatic SwiftUI code following Apple's architectural recommendations.
 
+For toolchain changes or version-sensitive diagnostics, use the
+[toolchain checklist](references/concurrency-quickstart.md). Distinguish the
+compiler, SwiftPM tools version, target language mode, concurrency settings
+and minimum OS before choosing a fix.
+
 ## Core Philosophy
 
 - SwiftUI is the default UI paradigm - embrace its declarative nature
